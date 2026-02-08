@@ -1,0 +1,120 @@
+# ╔══════════════════════════════════════════════════════════════════╗
+# ║  NIFTY 500 Stock List — Fallback file                         ║
+# ║  If NSE API is down, scanner uses this list                   ║
+# ║  You can update this by downloading from:                     ║
+# ║  https://www.nseindia.com/market-data/live-equity-market      ║
+# ╚══════════════════════════════════════════════════════════════════╝
+#
+# To create this file:
+# 1. Go to https://www.nseindia.com/market-data/live-equity-market
+# 2. Select "NIFTY 500" from dropdown
+# 3. Click "Download CSV"
+# 4. Save as nse_stocks.csv in this folder
+# 5. Make sure it has a "Symbol" column
+#
+# Or just let the scanner fetch from NSE API automatically.
+
+Symbol
+RELIANCE
+TCS
+HDFCBANK
+INFY
+ICICIBANK
+HINDUNILVR
+SBIN
+BHARTIARTL
+ITC
+KOTAKBANK
+LT
+AXISBANK
+ASIANPAINT
+MARUTI
+BAJFINANCE
+TITAN
+SUNPHARMA
+ULTRACEMCO
+WIPRO
+HCLTECH
+TATAMOTORS
+TATASTEEL
+POWERGRID
+NTPC
+ONGC
+ADANIENT
+ADANIPORTS
+COALINDIA
+BPCL
+IOC
+GRASIM
+TECHM
+INDUSINDBK
+CIPLA
+DRREDDY
+DIVISLAB
+EICHERMOT
+HEROMOTOCO
+BAJAJFINSV
+APOLLOHOSP
+NESTLEIND
+SBILIFE
+HDFCLIFE
+TATACONSUM
+DABUR
+GODREJCP
+PIDILITIND
+HAVELLS
+VOLTAS
+PAGEIND
+MUTHOOTFIN
+MANAPPURAM
+POLYCAB
+DEEPAKNTR
+ATUL
+ASTRAL
+DALBHARAT
+RAMCOCEM
+JKCEMENT
+SHREECEM
+AMBUJACEM
+ACC
+BERGEPAINT
+KANSAINER
+NAUKRI
+IRCTC
+TRENT
+DMART
+ZOMATO
+PAYTM
+PNB
+BANKBARODA
+CANBK
+UNIONBANK
+IDFCFIRSTB
+FEDERALBNK
+BANDHANBNK
+RBLBANK
+IDBI
+CHOLAFIN
+BAJAJ-AUTO
+M&M
+TVSMOTOR
+ASHOKLEY
+ESCORT
+BALKRISIND
+MRF
+CEATLTD
+APOLLOTYRE
+BHARATFORG
+MOTHERSON
+BOSCHLTD
+EXIDEIND
+AMARAJABAT
+TATAELXSI
+LTIM
+PERSISTENT
+COFORGE
+MPHASIS
+HAPPSTMNDS
+MASTEK
+ZENSARTECH
+SONATSOFTW

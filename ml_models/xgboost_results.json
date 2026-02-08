@@ -1,0 +1,126 @@
+{
+  "model_type": "XGBoost",
+  "overall_metrics": {
+    "accuracy": 0.5547499745506781,
+    "precision": 0.652697896170728,
+    "recall": 0.6215252130361937,
+    "f1_score": 0.6367302492548195,
+    "roc_auc": 0.547457434854956
+  },
+  "threshold_analysis": {
+    "high": {
+      "threshold": 0.7,
+      "count": 63,
+      "pct_of_total": 0.0712581013674769,
+      "win_rate": 73.01587301587301,
+      "baseline_wr": 62.78291162864349,
+      "improvement": 10.232961387229523,
+      "avg_r_multiple": 1.873015873015873,
+      "total_r": 118.0
+    },
+    "medium": {
+      "threshold": 0.6,
+      "count": 3318,
+      "pct_of_total": 3.75292667202045,
+      "win_rate": 71.03676913803496,
+      "baseline_wr": 62.78291162864349,
+      "improvement": 8.253857509391466,
+      "avg_r_multiple": 1.734779987944545,
+      "total_r": 5756.0
+    },
+    "low": {
+      "threshold": 0.5,
+      "count": 52856,
+      "pct_of_total": 59.78441596633903,
+      "win_rate": 65.2697896170728,
+      "baseline_wr": 62.78291162864349,
+      "improvement": 2.4868779884293133,
+      "avg_r_multiple": 1.577957090964129,
+      "total_r": 83404.5
+    }
+  },
+  "feature_importance": [
+    {
+      "feature": "volume_spike_log",
+      "importance": 27.68147850036621,
+      "importance_pct": 16.536018566172643
+    },
+    {
+      "feature": "is_long",
+      "importance": 17.72837257385254,
+      "importance_pct": 10.590355498004673
+    },
+    {
+      "feature": "volume_ratio",
+      "importance": 13.208708763122559,
+      "importance_pct": 7.890454743566979
+    },
+    {
+      "feature": "recent_win_rate",
+      "importance": 12.63753604888916,
+      "importance_pct": 7.5492546661603575
+    },
+    {
+      "feature": "signal_density",
+      "importance": 12.110234260559082,
+      "importance_pct": 7.234261658771432
+    },
+    {
+      "feature": "volume_spike",
+      "importance": 11.530708312988281,
+      "importance_pct": 6.8880716303564835
+    },
+    {
+      "feature": "sl_distance_pct",
+      "importance": 11.498140335083008,
+      "importance_pct": 6.868616575334868
+    },
+    {
+      "feature": "volatility_20d",
+      "importance": 11.222853660583496,
+      "importance_pct": 6.704169233388027
+    },
+    {
+      "feature": "is_monday",
+      "importance": 9.364008903503418,
+      "importance_pct": 5.593755589322657
+    },
+    {
+      "feature": "price_position",
+      "importance": 7.7921552658081055,
+      "importance_pct": 4.654781143434883
+    },
+    {
+      "feature": "volatility_5d",
+      "importance": 7.545546054840088,
+      "importance_pct": 4.50746478924873
+    },
+    {
+      "feature": "is_friday",
+      "importance": 6.833745956420898,
+      "importance_pct": 4.0822584678917435
+    },
+    {
+      "feature": "recent_wins",
+      "importance": 6.403674602508545,
+      "importance_pct": 3.8253477724251117
+    },
+    {
+      "feature": "day_of_week",
+      "importance": 6.344491958618164,
+      "importance_pct": 3.7899939780765344
+    },
+    {
+      "feature": "vol_ratio",
+      "importance": 5.499454021453857,
+      "importance_pct": 3.2851956878448787
+    }
+  ],
+  "training_info": {
+    "total_trades": 442053,
+    "train_trades": 353642,
+    "test_trades": 88411,
+    "n_features": 21,
+    "best_iteration": 18
+  }
+}

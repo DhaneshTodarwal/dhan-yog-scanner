@@ -1,0 +1,69 @@
+{
+  "rl_config": {
+    "learning_rate": 0.1,
+    "discount_factor": 0.95,
+    "epsilon": 0.1,
+    "epsilon_decay": 0.995,
+    "min_epsilon": 0.01,
+    "episodes": 10000,
+    "max_bars": 5
+  },
+  "state_bins": {
+    "profit_pct": [
+      -2,
+      -1,
+      -0.5,
+      0,
+      0.5,
+      1,
+      1.5,
+      2,
+      3
+    ],
+    "bars_held": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "volatility": [
+      0,
+      0.5,
+      1,
+      1.5,
+      2,
+      3
+    ]
+  },
+  "actions": {
+    "0": "HOLD",
+    "1": "EXIT_TP1",
+    "2": "EXIT_TP2",
+    "3": "EXIT_NOW"
+  },
+  "training_stats": {
+    "episodes": 10000,
+    "train_trades": 50000,
+    "test_trades": 392053,
+    "q_table_size": 30,
+    "final_epsilon": 0.0
+  },
+  "performance": {
+    "baseline": {
+      "total_r": 555680.5,
+      "avg_r": 1.417360662971588,
+      "win_rate": 0.608879411712192
+    },
+    "rl_agent": {
+      "total_r": 554351.5359963605,
+      "avg_r": 1.4139709069854343,
+      "improvement_pct": -0.2391597336310215
+    },
+    "action_distribution": {
+      "HOLD": 390692,
+      "EXIT_TP1": 1361
+    }
+  }
+}

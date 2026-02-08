@@ -1,0 +1,19 @@
+# ╔══════════════════════════════════════════════════════════════════╗
+# ║  Render.com Deployment Configuration                           ║
+# ║  This file tells Render how to run your scanner 24/7           ║
+# ╚══════════════════════════════════════════════════════════════════╝
+
+services:
+  - type: worker
+    name: dhan-yog-scanner
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python scanner.py
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: PYTHONUNBUFFERED
+        value: "1"
+    plan: free

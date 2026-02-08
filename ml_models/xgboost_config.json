@@ -1,0 +1,59 @@
+{
+  "feature_columns": [
+    "volume_ratio",
+    "volume_spike",
+    "volume_spike_log",
+    "sl_distance_pct",
+    "hour",
+    "time_decimal",
+    "is_morning",
+    "is_afternoon",
+    "is_prime_time",
+    "day_of_week",
+    "is_monday",
+    "is_friday",
+    "recent_wins",
+    "recent_win_rate",
+    "trades_today",
+    "signal_density",
+    "is_long",
+    "volatility_5d",
+    "volatility_20d",
+    "vol_ratio",
+    "price_position"
+  ],
+  "xgboost_config": {
+    "n_estimators": 300,
+    "max_depth": 6,
+    "learning_rate": 0.1,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "gamma": 1,
+    "min_child_weight": 5,
+    "reg_alpha": 0.1,
+    "reg_lambda": 1.0,
+    "scale_pos_weight": 0.64,
+    "objective": "binary:logistic",
+    "eval_metric": "auc",
+    "random_state": 42,
+    "n_jobs": -1,
+    "tree_method": "hist"
+  },
+  "quality_thresholds": {
+    "high": 0.7,
+    "medium": 0.6,
+    "low": 0.5
+  },
+  "training_stats": {
+    "train_samples": 353642,
+    "test_samples": 88411,
+    "train_win_rate": 0.6040798321466342,
+    "test_win_rate": 0.6278291162864349,
+    "cv_roc_auc": 0.5281014796159957,
+    "cv_roc_auc_std": 0.006563830624400825,
+    "test_roc_auc": 0.547457434854956,
+    "test_accuracy": 0.5547499745506781,
+    "best_iteration": 18,
+    "best_score": 0.5480040600342467
+  }
+}

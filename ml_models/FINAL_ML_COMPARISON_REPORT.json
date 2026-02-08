@@ -1,0 +1,65 @@
+{
+  "generated_date": "2026-02-08T10:28:05.729981",
+  "summary": {
+    "total_techniques_tested": 3,
+    "recommended_technique": "Random Forest",
+    "baseline_strategy": {
+      "win_rate": 60.88,
+      "monthly_trades": 1000,
+      "monthly_profit_r": 1500
+    },
+    "enhanced_strategy": {
+      "win_rate": 87.85,
+      "monthly_trades": 300,
+      "monthly_profit_r": 900,
+      "improvement_pct": 27.0
+    }
+  },
+  "techniques": {
+    "random_forest": {
+      "purpose": "Signal Quality Prediction",
+      "status": "RECOMMENDED",
+      "roc_auc": 0.7703005696627487,
+      "high_quality_wr": 87.84551023457342,
+      "improvement": 25.059840417379476,
+      "signals_passed": 26772,
+      "top_features": [
+        "recent_wins",
+        "recent_win_rate",
+        "volatility_5d"
+      ]
+    },
+    "lstm": {
+      "purpose": "Pattern Recognition",
+      "status": "NOT RECOMMENDED",
+      "roc_auc": 0.5387959423927581,
+      "high_quality_wr": 66.66666666666666,
+      "improvement": 3.83530203201361,
+      "signals_passed": 9,
+      "issues": [
+        "Sequence requirement reduced dataset",
+        "Poor predictive power (ROC-AUC 0.5388)",
+        "Random Forest superior for tabular data"
+      ]
+    },
+    "reinforcement_learning": {
+      "purpose": "Exit Optimization",
+      "status": "NOT RECOMMENDED",
+      "baseline_r": 1.417360662971588,
+      "agent_r": 1.4139709069854343,
+      "improvement_pct": -0.2391597336310215,
+      "issues": [
+        "Agent learned to HOLD 99.7% of time",
+        "Static exits already near-optimal",
+        "Minimal value added"
+      ]
+    }
+  },
+  "implementation": {
+    "priority_1": "Integrate Random Forest into live scanner",
+    "priority_2": "Calculate signal quality scores real-time",
+    "priority_3": "Filter signals below 70% threshold",
+    "priority_4": "Monitor live performance",
+    "priority_5": "Keep existing TP1/TP2 exits"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "lstm_config": {
+    "sequence_length": 10,
+    "lstm_units": 64,
+    "dropout": 0.3,
+    "dense_units": 32,
+    "learning_rate": 0.001,
+    "batch_size": 128,
+    "epochs": 20,
+    "validation_split": 0.2,
+    "early_stopping_patience": 5
+  },
+  "sequence_features": [
+    "volume_ratio",
+    "volume_spike_log",
+    "gap_pct",
+    "sl_distance_pct",
+    "hour",
+    "is_morning",
+    "is_afternoon",
+    "day_of_week",
+    "is_long",
+    "recent_wins",
+    "recent_win_rate",
+    "volatility",
+    "avg_r"
+  ],
+  "quality_thresholds": {
+    "high": 0.7,
+    "medium": 0.6,
+    "low": 0.5
+  },
+  "training_stats": {
+    "train_samples": 337807,
+    "test_samples": 84235,
+    "train_win_rate": 0.6064587175517381,
+    "test_win_rate": 0.6283136463465305,
+    "final_accuracy": 0.6283255178963614,
+    "final_auc": 0.5387959423927581,
+    "epochs_trained": 16
+  },
+  "threshold_results": {
+    "medium": {
+      "threshold": 0.6,
+      "signals": 52781,
+      "signals_pct": 0.6265922716210601,
+      "win_rate": 0.6473920539588109,
+      "baseline": 0.6283136463465305,
+      "improvement": 1.9078407612280412
+    },
+    "low": {
+      "threshold": 0.5,
+      "signals": 84216,
+      "signals_pct": 0.9997744405532142,
+      "win_rate": 0.6283485323453976,
+      "baseline": 0.6283136463465305,
+      "improvement": 0.0034885998867029144
+    },
+    "high": {
+      "threshold": 0.7,
+      "signals": 9,
+      "signals_pct": 0.00010684394847747373,
+      "win_rate": 0.6666666666666666,
+      "baseline": 0.6283136463465305,
+      "improvement": 3.83530203201361
+    }
+  }
+}
