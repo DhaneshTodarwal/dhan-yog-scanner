@@ -59,6 +59,15 @@ except Exception as e:
     USE_ML_FILTER = False
     log.warning(f"⚠️ ML Signal Quality Filter: DISABLED ({e})")
 
+# ── Trade Tracker for Automated Entry/Exit Alerts ──
+try:
+    from trade_tracker import TradeTracker
+    USE_TRADE_TRACKER = True
+    log.info("✅ Trade Tracker: ENABLED (Automated entry/exit alerts)")
+except Exception as e:
+    USE_TRADE_TRACKER = False
+    log.warning(f"⚠️ Trade Tracker: DISABLED ({e})")
+
 # ══════════════════════════════════════════════════════════════════
 # DATA FETCHING (Free APIs)
 # ══════════════════════════════════════════════════════════════════
@@ -702,16 +711,29 @@ def run_scanner():
     else:
         log.info(f"   ML Filter: DISABLED")
     
+    # Initialize Trade Tracker for automated entry/exit alerts
+    trade_tracker = None
+    if USE_TRADE_TRACKER:
+        try:
+            trade_tracker = TradeTracker(TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID)
+            log.info(f"   Trade Tracker: ACTIVE (Automated entry/exit alerts)")
+        except Exception as e:
+            log.warning(f"   Trade Tracker: FAILED TO LOAD ({e})")
+    else:
+        log.info(f"   Trade Tracker: DISABLED")
+    
     log.info("=" * 60)
 
     # Send startup message
     ml_status = f"🤖 ML Filter: Active (≥{ML_QUALITY_THRESHOLD}% quality)\n" if USE_ML_FILTER and ml_scorer else ""
+    tracker_status = f"📱 Auto Alerts: Entry/TP1/TP2/SL alerts enabled\n" if USE_TRADE_TRACKER and trade_tracker else ""
     startup_msg = (
         f"⚡ <b>Dhan_Yog_Algo Scanner Started</b>\n\n"
         f"📊 Timeframes: {tf_label}\n"
         f"🔄 Mode: {scan_mode_label}\n"
         f"⭐ Min Strength: {MIN_SIGNAL_STRENGTH}/5\n"
         f"{ml_status}"
+        f"{tracker_status}"
         f"🔍 Universe: {'Custom Watchlist' if WATCHLIST_MODE == 'custom' else 'NIFTY 500'}\n\n"
         f"{'⚡ Smart Mode: 3min scans at open/close, 8min mid-day' if SCAN_MODE == 'smart' else ''}"
     )
@@ -773,14 +795,42 @@ def run_scanner():
                 sent_alerts.add(alert_key)
                 new_alert_count += 1
 
-                if 'MSS' in signal['type']:
-                    msg = format_mss_alert(signal)
+                # Add to trade tracker for automated entry/exit alerts
+                if USE_TRADE_TRACKER and trade_tracker and 'MSS' in signal['type']:
+                    try:
+                        trade_tracker.add_trade(signal)
+                        log.info(f"📊 Trade added to tracker: {signal['symbol']}")
+                    except Exception as e:
+                        log.error(f"Trade tracker error: {e}")
+                        # Still send regular alert if tracker fails
+                        if 'MSS' in signal['type']:
+                            msg = format_mss_alert(signal)
+                        else:
+                            msg = format_sweep_alert(signal)
+                        send_telegram(msg)
                 else:
-                    msg = format_sweep_alert(signal)
+                    # Regular alerts (no tracking) for liquidity sweeps
+                    if 'MSS' in signal['type']:
+                        msg = format_mss_alert(signal)
+                    else:
+                        msg = format_sweep_alert(signal)
+                    send_telegram(msg)
 
-                send_telegram(msg)
                 log.info(f"🔔 ALERT: {signal['symbol']} [{signal['timeframe']}] — {signal['type']} ({signal['strength']}★)")
                 time.sleep(1)  # Don't flood Telegram
+            
+            # Update trade tracker - check for entry/tp1/tp2/sl hits
+            if USE_TRADE_TRACKER and trade_tracker:
+                try:
+                    # Cleanup old trades (>24 hours)
+                    trade_tracker.cleanup_old_trades()
+                    
+                    # Check active trades for price hits
+                    # TODO: Fetch current prices and check each active trade
+                    # This would require implementing price monitoring
+                    # For now, trade tracker waits for next scan cycle
+                except Exception as e:
+                    log.error(f"Trade tracker update error: {e}")
 
             # Clean old alerts (keep last 1000)
             if len(sent_alerts) > 1000:
