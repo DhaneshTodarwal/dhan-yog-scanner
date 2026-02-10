@@ -53,8 +53,8 @@ log = logging.getLogger("DhanYogScanner")
 try:
     from signal_quality_scorer import SignalQualityScorer
     USE_ML_FILTER = True
-    ML_QUALITY_THRESHOLD = 70  # Only take signals with ≥70% quality (87.85% expected WR)
-    log.info("✅ ML Signal Quality Filter: ENABLED (Threshold: 70%)")
+    ML_QUALITY_THRESHOLD = 80  # Minimum 4 stars (≥80%) - Only high-confidence signals
+    log.info("✅ ML Signal Quality Filter: ENABLED (Threshold: 80%)")
 except Exception as e:
     USE_ML_FILTER = False
     log.warning(f"⚠️ ML Signal Quality Filter: DISABLED ({e})")
@@ -785,6 +785,32 @@ def run_scanner():
             ml_summary = f" | ML Filtered: {total_ml_filtered}" if USE_ML_FILTER and ml_scorer else ""
             log.info(f"✅ Total: {total_scanned} scans | {total_errors} errors | {len(all_signals)} signals{ml_summary}")
 
+            # Deduplicate: If same stock has signals on multiple timeframes, keep only highest timeframe
+            # Priority: 1h > 30m > 15m > 5m (higher TF = stronger signal)
+            timeframe_priority = {'1h': 4, '30m': 3, '15m': 2, '5m': 1}
+            unique_signals = {}
+            for signal in all_signals:
+                symbol = signal['symbol']
+                signal_type = signal['type']
+                key = f"{symbol}_{signal_type}"
+                
+                if key not in unique_signals:
+                    unique_signals[key] = signal
+                else:
+                    # Keep signal with higher timeframe priority
+                    current_priority = timeframe_priority.get(unique_signals[key]['timeframe'], 0)
+                    new_priority = timeframe_priority.get(signal['timeframe'], 0)
+                    if new_priority > current_priority:
+                        unique_signals[key] = signal
+                        log.debug(f"🔄 Dedup: Upgraded {symbol} to {signal['timeframe']} (better TF)")
+            
+            all_signals = list(unique_signals.values())
+            log.info(f"🎯 After deduplication: {len(all_signals)} unique signals")
+
+            # Filter: Only send MSS signals (skip liquidity sweeps to reduce noise)
+            all_signals = [s for s in all_signals if 'MSS' in s['type']]
+            log.info(f"📊 MSS signals only: {len(all_signals)} (liquidity sweeps disabled)")
+
             # Send alerts for new signals
             new_alert_count = 0
             for signal in all_signals:
@@ -836,20 +862,9 @@ def run_scanner():
             if len(sent_alerts) > 1000:
                 sent_alerts = set(list(sent_alerts)[-500:])
 
-            # Send scan summary (only if there are MSS signals)
-            mss_signals = [s for s in all_signals if 'MSS' in s['type'] and
-                           f"{s['symbol']}_{s['type']}_{s['timeframe']}_{s['time']}" not in
-                           (sent_alerts - {f"{s['symbol']}_{s['type']}_{s['timeframe']}_{s['time']}" for s in all_signals})]
-            if new_alert_count > 0:
-                summary_lines = []
-                for s in all_signals:
-                    if 'MSS' in s['type']:
-                        emoji = "🟢" if "BULLISH" in s['type'] else "🔴"
-                        summary_lines.append(f"{emoji} {s['symbol']} [{s['timeframe']}] {s['stars']} ₹{s['price']}")
-                if summary_lines:
-                    summary = f"📋 <b>Scan Summary ({interval}min cycle)</b>\n\n" + "\n".join(summary_lines[:20])
-                    send_telegram(summary)
-
+            # NOTE: Scan summary disabled to reduce noise
+            # Users get detailed individual alerts instead
+            
             log.info(f"💤 Next scan in {interval} minutes...")
             time.sleep(interval * 60)
 

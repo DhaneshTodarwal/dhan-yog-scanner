@@ -85,6 +85,12 @@ class TradeTracker:
         direction_emoji = "🟢" if trade['direction'] == 'LONG' else "🔴"
         action = "BUY" if trade['direction'] == 'LONG' else "SELL"
         
+        # Generate TradingView chart link
+        symbol_clean = trade['symbol'].replace('.NS', '')  # Remove .NS suffix if present
+        timeframe_map = {'15m': '15', '1h': '60', '5m': '5', '30m': '30', '1d': 'D'}
+        tv_timeframe = timeframe_map.get(trade['timeframe'], '15')
+        chart_link = f"https://www.tradingview.com/chart/?symbol=NSE%3A{symbol_clean}&interval={tv_timeframe}"
+        
         msg = f"""
 {direction_emoji} <b>SIGNAL DETECTED - WAIT FOR ENTRY</b>
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -105,6 +111,8 @@ I'll send "✅ ENTER NOW" alert when ready!
 🏆 TP2: ₹{trade['tp2']:.2f} (exit all)
 
 ⚡ Direction: <b>{action}</b>
+
+📈 <a href="{chart_link}">View Chart on TradingView</a>
 
 #WaitForRetest #{trade['symbol']}
 """

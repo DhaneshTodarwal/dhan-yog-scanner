@@ -148,7 +148,7 @@ class SignalQualityScorer:
             # Returns: 78.5 (HIGH quality - take this trade)
         """
         try:
-            symbol = signal['symbol']
+            symbol = signal.get('symbol', 'UNKNOWN')
             
             # Extract signal features
             features = self._extract_features(signal, price_data, current_time)
@@ -161,7 +161,11 @@ class SignalQualityScorer:
             return round(quality_score, 2)
             
         except Exception as e:
-            log.error(f"❌ Error scoring signal for {signal.get('symbol', 'UNKNOWN')}: {e}")
+            import traceback
+            log.error(f"❌ ML Scoring Error for {signal.get('symbol', 'UNKNOWN')}:")
+            log.error(f"   Error: {e}")
+            log.error(f"   Signal keys: {list(signal.keys())}")
+            log.error(f"   Traceback: {traceback.format_exc()}")
             return 0.0
     
     
@@ -194,15 +198,27 @@ class SignalQualityScorer:
         """
         symbol = signal['symbol']
         
-        # Parse time
+        # Parse time - check both 'time' and 'timestamp' fields
         if current_time is None:
-            if 'timestamp' in signal:
+            # Try 'time' field first (used by scanner.py)
+            if 'time' in signal:
+                current_time = signal['time']
+                if isinstance(current_time, str):
+                    try:
+                        current_time = datetime.strptime(current_time, '%d-%b %H:%M')
+                        current_time = current_time.replace(year=datetime.now().year)
+                    except Exception as e:
+                        log.warning(f"Failed to parse time '{signal['time']}': {e}")
+                        current_time = datetime.now()
+            # Fallback to 'timestamp' field
+            elif 'timestamp' in signal:
                 current_time = signal['timestamp']
                 if isinstance(current_time, str):
                     try:
                         current_time = datetime.strptime(current_time, '%d-%b %H:%M')
                         current_time = current_time.replace(year=datetime.now().year)
-                    except:
+                    except Exception as e:
+                        log.warning(f"Failed to parse timestamp '{signal['timestamp']}': {e}")
                         current_time = datetime.now()
             else:
                 current_time = datetime.now()
